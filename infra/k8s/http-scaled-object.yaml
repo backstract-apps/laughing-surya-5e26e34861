@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: laughing-surya-5e26e34861-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-1fa171-coll-9f6d7cade4e648578949ed6316f8687b/ # e.g. /infallible-naveen-... laughing-surya-5e26e34861/
+  scaleTargetRef:
+    name: laughing-surya-5e26e34861-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: laughing-surya-5e26e34861-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
